@@ -15,6 +15,7 @@
  */
 package eu.jpereira.trainings.designpatterns.structural.composite.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -39,9 +40,7 @@ public abstract class CompositeShape extends Shape {
 	 *         was not present
 	 */
 	public boolean removeShape(Shape shape) {
-		// TODO: implement
-		return false;
-
+		return shapes.remove(shape);
 	}
 
 	/**
@@ -50,9 +49,12 @@ public abstract class CompositeShape extends Shape {
 	 * @return the total count of shapes if the shape is composite. -1 otherwise
 	 */
 	public int getShapeCount() {
-		// TODO: implement
-		return 0;
+		CompositeShape composite = asComposite();
 
+		if (composite == null) {
+			return -1;
+		}
+		return shapes.size();
 	}
 
 	/**
@@ -63,13 +65,17 @@ public abstract class CompositeShape extends Shape {
 	 * @throws ShapeDoesNotSupportChildren
 	 *             if this shape is not a composite
 	 */
-	public void addShape(Shape shape) {
-		// TODO: Implement
+	public void addShape(Shape shape) throws ShapeDoesNotSupportChildren {
+		CompositeShape composite = asComposite();
+
+		if (composite == null) {
+			throw new ShapeDoesNotSupportChildren();
+		}
+		shapes.add(shape);
 	}
 
 	public List<Shape> getShapes() {
-		// TODO: Implement
-		return null;
+		return shapes;
 
 	}
 
@@ -77,9 +83,16 @@ public abstract class CompositeShape extends Shape {
 	 * @param circle
 	 * @return
 	 */
-	public List<Shape> getShapesByType(ShapeType circle) {
-		return null;
-		// TODO: Implement
+	public List<Shape> getShapesByType(ShapeType type) {
+		List<Shape> result = new ArrayList<>();
+
+		for (Shape shape : shapes) {
+			if (shape.getType() == type) {
+				result.add(shape);
+        }
+    }
+
+    return result;
 	}
 
 	/**
@@ -88,8 +101,19 @@ public abstract class CompositeShape extends Shape {
 	 * @return
 	 */
 	public List<Shape> getLeafShapes() {
-		// TODO: Implement
-		return null;
+		List<Shape> leafShapes = new ArrayList<>();
+
+		for (Shape shape : shapes) {
+			CompositeShape composite = shape.asComposite();
+
+			if (composite == null) {
+				leafShapes.add(shape);
+			} else {
+				leafShapes.addAll(composite.getLeafShapes());
+			}
+		}
+
+		return leafShapes;
 	}
 
 	/**
@@ -98,7 +122,6 @@ public abstract class CompositeShape extends Shape {
 	 * @return
 	 */
 	protected List<Shape> createShapesList() {
-		return null;
-		// TODO: Implement
+		return new ArrayList<>();
 	}
 }
