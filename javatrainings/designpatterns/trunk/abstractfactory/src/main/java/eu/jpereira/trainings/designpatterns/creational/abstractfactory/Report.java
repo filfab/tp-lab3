@@ -15,40 +15,22 @@
  */
 package eu.jpereira.trainings.designpatterns.creational.abstractfactory;
 
-import eu.jpereira.trainings.designpatterns.creational.abstractfactory.json.JSONReportBody;
-import eu.jpereira.trainings.designpatterns.creational.abstractfactory.json.JSONReportFooter;
-import eu.jpereira.trainings.designpatterns.creational.abstractfactory.json.JSONReportHeader;
-import eu.jpereira.trainings.designpatterns.creational.abstractfactory.xml.XMLReportBody;
-import eu.jpereira.trainings.designpatterns.creational.abstractfactory.xml.XMLReportFooter;
-import eu.jpereira.trainings.designpatterns.creational.abstractfactory.xml.XMLReportHeader;
-
 public class Report {
 
 	private String reportContent;
 	private ReportBody body;
 	private ReportFooter footer;
-	private ReportHeader header;
-	private String reportType;
-	
+	private ReportHeader header;	
 
 	
-	
 	/**
-	 * @param string
+	 * @param factory
 	 */
-	public Report(String string) {
-		this.reportType = string;
-		if ( reportType.equals("JSON")) {
-			//to compose Report with JSON objects
-			this.setBody(new JSONReportBody());
-			this.setFooter(new JSONReportFooter());
-			this.setHeader(new JSONReportHeader());
-		} else {
-			this.setFooter(new XMLReportFooter());
-			this.setHeader(new XMLReportHeader());
-			this.setBody(new XMLReportBody());
-		}
-	}
+	public Report(ReportFactory factory) {
+        this.body = factory.createBody();
+        this.header = factory.createHeader();
+        this.footer = factory.createFooter();
+    }
 
 
 	public void setBody(ReportBody body) {
