@@ -16,13 +16,8 @@
 
 package eu.jpereira.trainings.designpatterns.creational.factorymethod;
 
-import static org.junit.Assert.*;
-
+import static org.junit.Assert.assertEquals;
 import org.junit.Test;
-
-import eu.jpereira.trainings.designpatterns.creational.factorymethod.Report;
-import eu.jpereira.trainings.designpatterns.creational.factorymethod.ReportData;
-import eu.jpereira.trainings.designpatterns.creational.factorymethod.ReportGenerator;
 public class ReportGeneratorTest extends AbstractReportingTest{
 
 	
@@ -30,33 +25,34 @@ public class ReportGeneratorTest extends AbstractReportingTest{
 	@Test
 	public void testCreateJSONReport() {
 		ReportData reportData = createDummyReportData();
-		ReportGenerator generator = new ReportGenerator();
-		Report generatedReport = generator.generateReport(reportData, "JSON");
-		assertEquals("JSON Report. Name: "+reportData.getName(), generatedReport.getReportContent());
+		ReportGenerator generator = new JSONReportGenerator();
+		Report generatedReport = generator.generateReport(reportData);
+
+		assertEquals("JSON Report. Name: " + reportData.getName(),generatedReport.getReportContent());
 	}
 	
 	
 	@Test
 	public void testCreateXMLReport() {
 		ReportData reportData = createDummyReportData();
-		ReportGenerator generator = new ReportGenerator();
-		Report generatedReport = generator.generateReport(reportData, "XML");
+		ReportGenerator generator = new XMLReportGenerator();
+		Report generatedReport = generator.generateReport(reportData);
 		assertEquals("XML Report. Name: "+reportData.getName(), generatedReport.getReportContent());
 	}
 	
 	@Test
 	public void testCreateHTMLReport() {
 		ReportData reportData = createDummyReportData();
-		ReportGenerator generator = new ReportGenerator();
-		Report generatedReport = generator.generateReport(reportData, "HTML");
+		ReportGenerator generator = new HTMLReportGenerator();
+		Report generatedReport = generator.generateReport(reportData);
 		assertEquals("HTML Report. Name: "+reportData.getName(), generatedReport.getReportContent());
 	}
 	
 	@Test
 	public void testCreatePDFReport() {
 		ReportData reportData = createDummyReportData();
-		ReportGenerator generator = new ReportGenerator();
-		Report generatedReport = generator.generateReport(reportData, "PDF");
+		ReportGenerator generator = new PDFReportGenerator();
+		Report generatedReport = generator.generateReport(reportData);
 		assertEquals("PDF Report. Name: "+reportData.getName(), generatedReport.getReportContent());
 	}
 	
