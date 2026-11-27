@@ -69,9 +69,18 @@ public class Vehicle implements Cloneable {
 	}
 
 	@Override
-	public Object clone() throws CloneNotSupportedException {
-		//TODO: Implement clone
-		return super.clone();
+	public Vehicle clone() throws CloneNotSupportedException {
+		Vehicle clonedVehicle = (Vehicle) super.clone();
+
+		List<VehiclePart> clonedParts = new ArrayList<VehiclePart>();
+
+		for (VehiclePart part : this.parts) {
+			clonedParts.add(part.clone());
+		}
+
+		clonedVehicle.parts = clonedParts;
+
+		return clonedVehicle;
 	}
 	
 	
