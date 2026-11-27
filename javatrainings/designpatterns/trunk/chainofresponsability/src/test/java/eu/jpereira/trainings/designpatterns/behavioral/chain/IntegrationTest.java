@@ -15,8 +15,6 @@
  */
 package eu.jpereira.trainings.designpatterns.behavioral.chain;
 
-import static org.junit.Assert.assertEquals;
-
 import java.io.IOException;
 
 import javax.servlet.Filter;
@@ -25,9 +23,13 @@ import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 
+import static org.junit.Assert.assertEquals;
 import org.junit.Test;
 
+import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeAuthorizationFilter;
 import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeFilterChain;
+import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeFormatFilter;
+import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeLoggingFilter;
 import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeServlet;
 import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeServletOutputStream;
 import eu.jpereira.trainings.designpatterns.behavioral.chain.fakes.FakeServletRequest;
@@ -210,34 +212,31 @@ public class IntegrationTest {
 	 * @return
 	 */
 	private Filter createAuthorizationFilter() {
-		return null;
 		// TODO: Implement FakeAuthorizationFilter that extends from
 		// AbstractFilter and return a new instance of that type.
 		// Uncomment the following line and create the filter.
 
-		// return new FakeAuthorizationFilter();
+		return new FakeAuthorizationFilter();
 	}
 
 	/**
 	 * @return
 	 */
 	private Filter createFormatFilter() {
-		return null;
 		// TODO: Implement FakeFormatFilter that extends from AbstractFilter and
 		// return a new instance of that type.
 		// Uncomment the following line and create the filter.
-		// return new FakeFormatFilter();
+		return new FakeFormatFilter();
 	}
 
 	/**
 	 * @return
 	 */
 	private Filter createLogginFilter() {
-		return null;
 		// TODO: Implement FakeLoggingFilter that extends from AbstractFilter
 		// and return a new instance of that type.
 		// Uncomment the following line and create the filter.
-		// return new FakeLoggingFilter();
+		return new FakeLoggingFilter();
 	}
 
 	/**
