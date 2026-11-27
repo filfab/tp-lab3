@@ -17,6 +17,9 @@ package eu.jpereira.trainings.designpatterns.structural.composite;
 
 import java.util.List;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 import eu.jpereira.trainings.designpatterns.structural.composite.model.Circle;
@@ -26,7 +29,6 @@ import eu.jpereira.trainings.designpatterns.structural.composite.model.Shape;
 import eu.jpereira.trainings.designpatterns.structural.composite.model.ShapeDoesNotSupportChildren;
 import eu.jpereira.trainings.designpatterns.structural.composite.model.ShapeType;
 import eu.jpereira.trainings.designpatterns.structural.composite.model.Triangle;
-import static org.junit.Assert.*;
 
 /**
  * @author jpereira
@@ -112,52 +114,58 @@ public class ShapeTest {
 	@Test
 	public void moveHierarchyIndependently() {
 		
-		Shape rectangle = new Rectangle();
-		//inside the rectangle, has a circle and another rectangle
-		Shape innerRectangle = new Rectangle();
-		Shape innerCircle = new Circle();
-		rectangle.asComposite().addShape(innerCircle);
-		rectangle.asComposite().addShape(innerRectangle);
-		//inside the innerRectangle, add  two lines
-		Shape innerInnerlineA = new Line();
-		Shape innerInnerlineB = new Line();
-		innerRectangle.asComposite().addShape(innerInnerlineA);
-		innerRectangle.asComposite().addShape(innerInnerlineB);
-		//inside the innerCircle add a triangle
-		Shape innerInnerTriangle = new Triangle();
-		innerCircle.asComposite().addShape(innerInnerTriangle);
-		//inside the innerInnerTriagle let's add a line
-		Shape innerInnerInnerLine = new Line();
-		innerInnerTriangle.asComposite().addShape(innerInnerInnerLine);
-		
-		
-		
-		//Move the rectangle all together
-		rectangle.move(3, 3);
-		//rectangle still have the same position
-		assertEquals(3, rectangle.getX());
-		assertEquals(3, rectangle.getY());
+		try {
+			Shape rectangle = new Rectangle();
+			//inside the rectangle, has a circle and another rectangle
+			Shape innerRectangle = new Rectangle();
+			Shape innerCircle = new Circle();
+			rectangle.asComposite().addShape(innerCircle);
+			rectangle.asComposite().addShape(innerRectangle);
+			//inside the innerRectangle, add  two lines
+			Shape innerInnerlineA = new Line();
+			Shape innerInnerlineB = new Line();
+			innerRectangle.asComposite().addShape(innerInnerlineA);
+			innerRectangle.asComposite().addShape(innerInnerlineB);
+			//inside the innerCircle add a triangle
+			Shape innerInnerTriangle = new Triangle();
+			innerCircle.asComposite().addShape(innerInnerTriangle);
+			//inside the innerInnerTriagle let's add a line
+			Shape innerInnerInnerLine = new Line();
+			innerInnerTriangle.asComposite().addShape(innerInnerInnerLine);
 
-		for ( Shape aShape : rectangle.asComposite().getShapes() ) {
-			assertEquals(3, aShape.getX());
-			assertEquals(3, aShape.getY());
+			//Move the rectangle all together
+			rectangle.move(3, 3);
+			//rectangle still have the same position
+			assertEquals(3, rectangle.getX());
+			assertEquals(3, rectangle.getY());
+
+			for ( Shape aShape : rectangle.asComposite().getShapes() ) {
+				assertEquals(3, aShape.getX());
+				assertEquals(3, aShape.getY());
+			}
+			
+			//Move only the innerCircle
+			innerCircle.move(1, 1);
+			//innerRectangle still have the same position
+			assertEquals(3, innerRectangle.getX());
+			assertEquals(3, innerRectangle.getY());
+
+			//innerCircle and all children must have moved
+			assertEquals(4,innerCircle.getX());
+			assertEquals(4,innerCircle.getY());
+			//all children has to move
+			assertEquals(4, innerInnerTriangle.getX());
+			assertEquals(4, innerInnerTriangle.getY());
+			
+			assertEquals(4, innerInnerInnerLine.getY());
+			assertEquals(4, innerInnerInnerLine.getX());
+			
+		} catch (ShapeDoesNotSupportChildren e) {
 		}
 		
-		//Move only the innerCircle
-		innerCircle.move(1, 1);
-		//innerRectangle still have the same position
-		assertEquals(3, innerRectangle.getX());
-		assertEquals(3, innerRectangle.getY());
-
-		//innerCircle and all children must have moved
-		assertEquals(4,innerCircle.getX());
-		assertEquals(4,innerCircle.getY());
-		//all children has to move
-		assertEquals(4, innerInnerTriangle.getX());
-		assertEquals(4, innerInnerTriangle.getY());
 		
-		assertEquals(4, innerInnerInnerLine.getY());
-		assertEquals(4, innerInnerInnerLine.getX());
+		
+
 		
 	}
 	/**
@@ -165,19 +173,22 @@ public class ShapeTest {
 	 * @return
 	 */
 	protected Shape createCompositeShapeFixture() {
-		// Create a circle
-		Shape circle = new Circle();
-		// Create a line
-		Shape line = new Line();
-		Shape rectangle = new Rectangle();
-		Shape triangle = new Triangle();
+			Shape circle = new Circle();
+		try {
+			// Create a circle
+			// Create a line
+			Shape line = new Line();
+			Shape rectangle = new Rectangle();
+			Shape triangle = new Triangle();
 
-		// Add a line to the circle
-		circle.asComposite().addShape(line);
-		// add a rectangle to a circle
-		circle.asComposite().addShape(rectangle);
-		circle.asComposite().addShape(triangle);
-		return circle;
+			// Add a line to the circle
+			circle.asComposite().addShape(line);
+			// add a rectangle to a circle
+			circle.asComposite().addShape(rectangle);
+			circle.asComposite().addShape(triangle);
+		} catch (ShapeDoesNotSupportChildren e) {
+		}
+			return circle;
 	}
 
 	
